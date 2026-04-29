@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Profit Orchestration - Enterprise Dark Theme */
+    --background: 220 30% 5%;
+    --foreground: 160 20% 92%;
+
+    --card: 220 28% 8%;
+    --card-foreground: 160 15% 92%;
+
+    --popover: 220 30% 7%;
+    --popover-foreground: 160 15% 92%;
+
+    --primary: 158 84% 45%;
+    --primary-foreground: 220 30% 5%;
+    --primary-glow: 158 90% 55%;
+
+    --secondary: 220 25% 12%;
+    --secondary-foreground: 160 15% 92%;
+
+    --muted: 220 22% 11%;
+    --muted-foreground: 215 15% 60%;
+
+    --accent: 200 90% 55%;
+    --accent-foreground: 220 30% 5%;
+
+    --warning: 38 95% 58%;
+    --warning-foreground: 220 30% 5%;
+
+    --destructive: 0 75% 58%;
+    --destructive-foreground: 0 0% 98%;
+
+    --success: 158 84% 45%;
+    --success-foreground: 220 30% 5%;
+
+    --border: 220 25% 14%;
+    --input: 220 25% 14%;
+    --ring: 158 84% 45%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 220 32% 6%;
+    --sidebar-foreground: 160 15% 80%;
+    --sidebar-primary: 158 84% 45%;
+    --sidebar-primary-foreground: 220 30% 5%;
+    --sidebar-accent: 220 25% 11%;
+    --sidebar-accent-foreground: 158 84% 55%;
+    --sidebar-border: 220 25% 12%;
+    --sidebar-ring: 158 84% 45%;
+
+    --chart-1: 158 84% 45%;
+    --chart-2: 200 90% 55%;
+    --chart-3: 38 95% 58%;
+    --chart-4: 280 70% 65%;
+    --chart-5: 0 75% 58%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(158 84% 45%), hsl(158 90% 35%));
+    --gradient-glow: radial-gradient(circle at 50% 0%, hsl(158 84% 45% / 0.15), transparent 70%);
+    --gradient-card: linear-gradient(180deg, hsl(220 28% 9%), hsl(220 28% 7%));
+    --gradient-risk: linear-gradient(135deg, hsl(0 75% 58%), hsl(38 95% 58%));
+
+    --shadow-glow: 0 0 40px hsl(158 84% 45% / 0.25);
+    --shadow-card: 0 4px 24px hsl(220 50% 2% / 0.5);
+    --shadow-elevated: 0 10px 40px hsl(220 50% 2% / 0.7);
+
+    --grid-line: 220 25% 12%;
+  }
+
+  .dark { color-scheme: dark; }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, hsl(158 84% 45% / 0.08), transparent),
+      linear-gradient(hsl(var(--grid-line) / 0.4) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--grid-line) / 0.4) 1px, transparent 1px);
+    background-size: auto, 48px 48px, 48px 48px;
+    background-attachment: fixed;
+  }
+  .font-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-lg border border-border bg-card/60 backdrop-blur-sm;
+    box-shadow: var(--shadow-card);
+  }
+  .panel-glow {
+    @apply panel;
+    box-shadow: var(--shadow-card), 0 0 0 1px hsl(var(--primary) / 0.15), 0 0 30px hsl(var(--primary) / 0.08);
+  }
+  .stat-label {
+    @apply text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-mono;
+  }
+  .pulse-dot {
+    @apply relative inline-block w-2 h-2 rounded-full bg-primary;
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.7);
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  .scanline::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(transparent 0%, hsl(var(--primary) / 0.04) 50%, transparent 100%);
+    background-size: 100% 8px;
+    pointer-events: none;
+    animation: scan 8s linear infinite;
+  }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0.7); }
+  70% { box-shadow: 0 0 0 8px hsl(var(--primary) / 0); }
+  100% { box-shadow: 0 0 0 0 hsl(var(--primary) / 0); }
+}
+@keyframes scan {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100%; }
+}
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker { animation: ticker 60s linear infinite; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: hsl(var(--background)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground) / 0.4); }
